@@ -28,12 +28,12 @@ import {
   type Language,
   type Destination,
 } from "@/lib/travel-content";
-import logo from "@/assets/alnaseem-logo.jpg.asset.json";
-import heroPhoto from "@/assets/santorini-oia-panorama.jpg.asset.json";
-import coast from "@/assets/alexandria-coast.jpg.asset.json";
-import cairo from "@/assets/cairo-historic-skyline.jpg.asset.json";
-import iran from "@/assets/iran.jpg.asset.json";
-import iraq from "@/assets/iraq.jpg.asset.json";
+const logo = { url: "/images/alnaseem-logo.png" };
+const heroPhoto = { url: "/images/santorini-oia-panorama.jpg" };
+const coast = { url: "/images/alexandria-coast.jpg" };
+const cairo = { url: "/images/cairo-historic-skyline.jpg" };
+const iran = { url: "/images/iran.jpg" };
+const iraq = { url: "/images/iraq.jpg" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
