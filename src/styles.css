@@ -1552,3 +1552,104 @@ h2 {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Mobile professional layer (phones)
+   ========================================================================== */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 76px; }
+  body { -webkit-text-size-adjust: 100%; }
+  .container { width: calc(100% - 40px); }
+  .section { padding-block: 64px; }
+
+  /* Navigation: slim, clean */
+  .nav-inner { height: 68px; }
+  .is-solid .nav-inner { height: 60px; }
+  .brand img, .is-solid .brand img { height: 46px; }
+  .nav-actions { gap: 8px; }
+  .lang-switch, .menu-toggle { height: 40px; padding-inline: 12px; font-size: 13px; }
+  .mobile-menu { padding: 4px 20px calc(24px + env(safe-area-inset-bottom)); }
+  .mobile-menu > a:not(.editorial-action) { padding: 18px 0; font-size: 17px; font-weight: 600; }
+
+  /* Hero: content anchored low, start-aligned, full-width actions */
+  .hero { min-height: 100svh; place-items: end stretch; }
+  .hero-bg { object-position: 58% 50%; }
+  .hero-shade {
+    background: linear-gradient(180deg, oklch(0.16 0.06 245 / 0.55) 0%, oklch(0.16 0.06 245 / 0.1) 28%, oklch(0.16 0.06 245 / 0.55) 62%, oklch(0.14 0.06 245 / 0.92) 100%);
+  }
+  .hero-content { text-align: start; max-width: 100%; padding-block: 120px calc(36px + env(safe-area-inset-bottom)); }
+  .hero-kicker { font-size: 12px; padding: 7px 14px; margin-bottom: 18px; }
+  .hero h1 { font-size: 38px; line-height: 1.18; letter-spacing: -0.02em; }
+  .hero-content > p { margin: 16px 0 0; font-size: 16px; line-height: 1.65; max-width: 34ch; }
+  .hero-ctas { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-ctas .editorial-action, .hero-ctas .orbit-action { width: 100%; height: 54px; justify-content: center; padding-inline: 20px; }
+
+  /* Section headings */
+  .section-head { margin-bottom: 28px; gap: 12px; }
+  .section-head h2, .about-copy h2, .services-intro h2, .contact-grid h2, .faq-grid h2, .reviews h2, .social h2 {
+    font-size: 30px; line-height: 1.2; letter-spacing: -0.015em;
+  }
+  .lead, .section-head p { font-size: 16px; line-height: 1.7; }
+
+  /* About */
+  .about-grid { gap: 32px; }
+  .about-photo img { aspect-ratio: 4 / 3.6; border-radius: 120px 120px 20px 20px; }
+
+  /* Destinations: swipeable cards */
+  .destination-mosaic {
+    display: flex; grid-template-columns: none; grid-template-rows: none;
+    gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -20px; padding-inline: 20px; padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .destination-mosaic::-webkit-scrollbar { display: none; }
+  .destination-mosaic > * { flex: 0 0 82%; height: 420px; scroll-snap-align: center; border-radius: 20px; overflow: hidden; }
+
+  /* Trips: swipeable tabs, stacked panel */
+  .trip-tabs {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    margin-inline: -20px; padding-inline: 20px; scrollbar-width: none;
+  }
+  .trip-tabs::-webkit-scrollbar { display: none; }
+  .trip-tabs button { flex: 0 0 auto; padding: 12px 20px; font-size: 15px; white-space: nowrap; }
+  .trip-panel > img { aspect-ratio: 4 / 3; border-radius: 20px; }
+  .trip-info h3 { font-size: 28px; }
+  .trip-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .trip-actions > * { width: 100%; justify-content: center; }
+
+  /* Services / why */
+  .services-grid { gap: 28px; }
+  .service-list li { padding-block: 20px; gap: 14px; }
+  .why-grid { gap: 8px; }
+
+  /* Reviews: swipe row */
+  .review-row {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -20px; padding-inline: 20px; scrollbar-width: none;
+  }
+  .review-row::-webkit-scrollbar { display: none; }
+  .review-row blockquote { flex: 0 0 86%; scroll-snap-align: center; }
+
+  /* Social + contact */
+  .social-inner { flex-direction: column; align-items: stretch; text-align: start; gap: 24px; }
+  .social-inner .orbit-action, .social-inner a { width: 100%; justify-content: center; }
+  .contact-grid { gap: 28px; }
+  .contact-lines { gap: 10px; }
+  .contact-lines a { padding: 16px 18px; min-height: 64px; }
+
+  /* FAQ: comfortable tap targets */
+  .faq-grid { gap: 24px; }
+  .faq-item button { min-height: 60px; padding-block: 16px; font-size: 16px; text-align: start; gap: 14px; }
+  .faq-item p { font-size: 15px; line-height: 1.7; }
+
+  /* Footer */
+  .footer { padding-block: 48px calc(24px + env(safe-area-inset-bottom)); }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-logo { height: 72px; }
+  .footer-col { gap: 4px; }
+  .footer-col a { padding-block: 8px; font-size: 15px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  /* Floating WhatsApp: small, clear of content */
+  .wa-float { width: 52px; height: 52px; bottom: calc(16px + env(safe-area-inset-bottom)); inset-inline-end: 16px; }
+}
