@@ -1728,3 +1728,8 @@ h2 {
   70% { box-shadow: 0 0 0 16px oklch(0.75 0.19 150 / 0); }
   100% { box-shadow: 0 0 0 0 oklch(0.75 0.19 150 / 0); }
 }
+
+/* Fixes: Instagram handle contrast, equal-height offer cards */
+.social h2 span { color: inherit; -webkit-text-fill-color: currentColor; background: none; }
+.offer-body { flex: 1; }
+.offer-cta { margin-top: auto; }
