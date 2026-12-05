@@ -1840,3 +1840,13 @@ h2 {
 .site-nav.is-solid .nav-inner { background: oklch(1 0 0 / 0.42); }
 @media (max-width: 640px) { .site-nav .nav-inner, .site-nav.is-solid .nav-inner { background: oklch(1 0 0 / 0.42); } }
 h1, h2, h3, .hero h1 { font-weight: 800; }
+
+/* Bigger logo */
+.site-nav .brand img { height: 78px !important; width: auto; }
+.site-nav.is-solid .brand img { height: 66px !important; }
+.site-nav.is-solid .nav-inner { height: 88px; }
+@media (max-width: 640px) {
+  .site-nav .nav-inner, .site-nav.is-solid .nav-inner { height: 86px; }
+  .site-nav .brand img, .site-nav.is-solid .brand img { height: 68px !important; }
+}
+#services.tinted { background: var(--background); }
