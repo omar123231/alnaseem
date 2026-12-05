@@ -1807,3 +1807,27 @@ h2 {
   }
   .site-nav.is-solid .brand img { height: 56px; }
 }
+
+/* Language switch: "AR / EN" like Earth Adventure */
+.site-nav .lang-switch { border: 0; background: transparent !important; backdrop-filter: none; padding-inline: 6px; gap: 8px; height: 44px; }
+.lang-switch i { font-style: normal; opacity: 0.45; }
+.lang-switch span { opacity: 0.7; transition: color 0.2s ease, opacity 0.2s ease; }
+.lang-switch span.on { opacity: 1; color: var(--turquoise); }
+.is-solid .lang-switch span.on { color: var(--primary); }
+@media (max-width: 640px) { .site-nav .lang-switch span.on { color: var(--primary); } }
+
+/* Hero spacing: clear rhythm, nothing stuck together (phones / narrow only) */
+@media (max-width: 900px) {
+  .hero .hero-content {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 22px;
+    padding: 150px 6px 56px;
+  }
+  .hero .hero-content > * { margin-block: 0 !important; }
+  .hero .hero-kicker { display: inline-flex; padding: 8px 16px; font-size: 13px; }
+  .hero h1 { font-size: clamp(36px, 8vw, 56px); line-height: 1.32; letter-spacing: 0; }
+  .hero .hero-content > p { font-size: clamp(15px, 2.4vw, 18px); line-height: 1.9; max-width: 36ch; opacity: 0.92; }
+  .hero .hero-ctas { margin-top: 10px !important; width: 100%; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .hero .hero-content { gap: 20px; padding: 130px 4px calc(44px + env(safe-area-inset-bottom)); }
+}

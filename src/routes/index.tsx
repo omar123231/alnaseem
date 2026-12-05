@@ -231,7 +231,9 @@ function Index() {
               onClick={() => switchLang(ar ? "en" : "ar")}
             >
               <Globe2 />
-              {ar ? "EN" : "AR"}
+              <span className={ar ? "on" : undefined}>AR</span>
+              <i aria-hidden="true">/</i>
+              <span className={ar ? undefined : "on"}>EN</span>
             </button>
             <WhatsApp className="nav-book">{t("احجز الآن", "Book now")}</WhatsApp>
             <button
