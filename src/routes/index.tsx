@@ -725,7 +725,7 @@ function Index() {
         </div>
       </footer>
       <a
-        className="wa-float"
+        className={`wa-float${scrolled ? "" : " at-top"}`}
         href={contact.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
