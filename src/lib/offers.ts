@@ -6,7 +6,7 @@ export type Offer = {
   cat: "tour" | "madinah";
   title: Bilingual;
   sub: Bilingual;
-  photo?: "cairo" | "coast";
+  photo?: string;
   tiers: Tier[];
   perks: Bilingual[];
   vip?: boolean;
@@ -33,6 +33,7 @@ export const offers: Offer[] = [
   {
     id: "trabzon",
     cat: "tour",
+    photo: "/images/trabzon.jpg",
     title: { ar: "طرابزون", en: "Trabzon" },
     sub: { ar: "رحلات جماعية على طيران الخليج، أمتعة 46 كجم", en: "Group trips on Gulf Air, 46 kg baggage" },
     tiers: [{ label: d(8), bhd: 259, sar: 2590 }],
@@ -62,7 +63,7 @@ export const offers: Offer[] = [
     cat: "tour",
     title: { ar: "القاهرة والإسكندرية", en: "Cairo & Alexandria" },
     sub: { ar: "طيران من البحرين، فندق وسط البلد", en: "Flying from Bahrain, downtown hotel" },
-    photo: "cairo",
+    photo: "/images/cairo-historic-skyline.jpg",
     tiers: [
       { label: d(5), bhd: 310, sar: 3100 },
       { label: d(8), bhd: 339, sar: 3390 },
@@ -75,6 +76,7 @@ export const offers: Offer[] = [
   {
     id: "grand-plaza",
     cat: "madinah",
+    photo: "/images/hotel-grand-plaza.jpg",
     title: { ar: "جراند بلازا بدر المقام", en: "Grand Plaza Badr Al-Maqam" },
     sub: { ar: "دقيقة واحدة عن الحرم", en: "One minute from the Haram" },
     tiers: [
@@ -88,23 +90,9 @@ export const offers: Offer[] = [
     ],
   },
   {
-    id: "shaza",
-    cat: "madinah",
-    title: { ar: "شذى الريان", en: "Shaza Al Rayyan" },
-    sub: { ar: "4 نجوم، 3 دقائق عن الحرم", en: "4 stars, 3 minutes from the Haram" },
-    tiers: [
-      { label: d(4), bhd: 156, sar: 1560 },
-      { label: d(6), bhd: 177, sar: 1770 },
-      { label: d(8), bhd: 195, sar: 1950 },
-    ],
-    perks: [
-      { ar: "طيران من البحرين أو الدمام", en: "Flights from Bahrain or Dammam" },
-      { ar: "زيارات مثل مسجد قباء", en: "Visits such as Quba Mosque" },
-    ],
-  },
-  {
     id: "madinah-vip",
     cat: "madinah",
+    photo: "/images/hotel-anwar.jpg",
     title: { ar: "باقة VIP", en: "VIP package" },
     sub: { ar: "ميسان الحارثية · أنوار المدينة موفنبيك", en: "Misan Al Haritha · Anwar Al Madinah Movenpick" },
     vip: true,

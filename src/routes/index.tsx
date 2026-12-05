@@ -58,6 +58,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const igTiles = [
+  "/images/cairo-historic-skyline.jpg",
+  "/images/alexandria-coast.jpg",
+  "/images/santorini-oia-panorama.jpg",
+  "/images/iran.jpg",
+  "/images/iraq.jpg",
+  "/images/hotel-nakin.jpg",
+];
 const photos: Record<string, string> = { egypt: cairo.url, iran: iran.url, iraq: iraq.url };
 const serviceIcons = [Users, Plane, Hotel, ShieldCheck];
 const navItems = [
@@ -160,8 +168,20 @@ function Index() {
     };
   }, [menu]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      // hysteresis: avoids flip-flopping around a single threshold
+      setScrolled((prev) => (prev ? y > 16 : y > 64));
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -404,7 +424,7 @@ function Index() {
             <p className="cat-note">{text(offerCatNotes[cat], lang)}</p>
             <div className="offer-grid" key={cat}>
               {offers.filter((o) => o.cat === cat).map((o) => {
-                const img = o.photo === "cairo" ? cairo.url : o.photo === "coast" ? coast.url : undefined;
+                const img = o.photo;
                 const msg = t(`مرحبًا، أود الاستفسار عن ${o.title.ar}.`, `Hello, I would like to enquire about ${o.title.en}.`);
                 return (
                   <article className={`offer-card ${o.cat}${o.vip ? " vip" : ""}`} key={o.id}>
@@ -584,22 +604,64 @@ function Index() {
         </section>
 
         <section className="social" aria-labelledby="social-title">
-          <div className="container social-inner" data-reveal>
-            <div>
+          <div className="container social-grid">
+            <div className="social-copy" data-reveal>
               <Eyebrow light>{t("تابعنا", "Follow us")}</Eyebrow>
               <h2 id="social-title">
-                <span dir="ltr">@alnaseem_travel</span>
+                {t("شاركنا رحلاتك ", "See our trips ")}
+                <span>{t("لحظة بلحظة", "as they happen")}</span>
               </h2>
               <p>
-                {t("أحدث الرحلات والعروض على إنستغرام.", "Latest trips and offers on Instagram.")}
+                {t(
+                  "أحدث الرحلات والعروض ولقطات من وجهاتنا، كلها على إنستغرام.",
+                  "The latest trips, offers and moments from our destinations, all on Instagram.",
+                )}
               </p>
+              <div className="social-stats" aria-hidden="true">
+                <span>
+                  <strong>{t("رحلات", "Trips")}</strong>
+                  {t("جماعية", "Group")}
+                </span>
+                <span>
+                  <strong>{t("عروض", "Offers")}</strong>
+                  {t("أسبوعية", "Updated")}
+                </span>
+                <span>
+                  <strong>{t("وجهات", "Places")}</strong>
+                  {t("جديدة", "New")}
+                </span>
+              </div>
             </div>
-            <Button variant="orbit" asChild>
-              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                <Instagram />
-                {t("تابعنا على إنستغرام", "Follow on Instagram")}
-              </a>
-            </Button>
+            <a
+              className="ig-card"
+              data-reveal
+              style={delay(120)}
+              href={contact.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("افتح حسابنا على إنستغرام", "Open our Instagram profile")}
+            >
+              <div className="ig-head">
+                <img src={logo.url} alt="" className="ig-avatar" loading="lazy" />
+                <div className="ig-id">
+                  <strong dir="ltr">alnaseem_travel</strong>
+                  <small>{t("النسيم للسفر والسياحة", "Al Naseem Travel & Tourism")}</small>
+                </div>
+                <span className="ig-follow">
+                  <Instagram />
+                  {t("تابع", "Follow")}
+                </span>
+              </div>
+              <div className="ig-grid">
+                {igTiles.map((src, i) => (
+                  <span key={src} className="ig-tile" style={{ backgroundImage: `url(${src})` }} data-i={i} />
+                ))}
+              </div>
+              <div className="ig-foot">
+                {t("اعرض المزيد على إنستغرام", "View more on Instagram")}
+                <Arrow />
+              </div>
+            </a>
           </div>
         </section>
 

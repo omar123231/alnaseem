@@ -1916,3 +1916,212 @@ h1, h2, h3, .hero h1 { font-weight: 800; }
   .site-nav:not(.is-solid) .menu-toggle { background: oklch(1 0 0 / 0.14); border: 1px solid oklch(1 0 0 / 0.4); border-radius: 999px; width: 46px; height: 46px; }
   .site-nav:not(.is-solid) .brand img { height: 66px !important; }
 }
+
+/* ==========================================================================
+   FINAL NAVIGATION (stable glass header)
+   Cause of the "shaking": the header's height, logo size and blur were all
+   changing on scroll, and the blur was being toggled on/off. Here the box
+   never changes size; only colours fade. The blur is constant, on its own
+   GPU layer.
+   ========================================================================== */
+header.site-nav,
+header.site-nav.is-solid {
+  position: fixed;
+  top: 12px;
+  inset-inline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: none !important;
+  pointer-events: none;
+}
+header.site-nav::before { display: none !important; }
+header.site-nav .nav-inner,
+header.site-nav.is-solid .nav-inner {
+  pointer-events: auto;
+  width: min(1240px, calc(100% - 32px));
+  height: 84px !important;
+  padding-inline: 20px;
+  margin-inline: auto;
+  border-radius: 28px;
+  border: 1px solid oklch(1 0 0 / 0.28);
+  background: oklch(0.2 0.05 245 / 0.34);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px -22px oklch(0.15 0.05 245 / 0.55);
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: background-color 0.35s ease, border-color 0.35s ease !important;
+}
+header.site-nav.is-solid .nav-inner {
+  background: oklch(1 0 0 / 0.78);
+  border-color: oklch(1 0 0 / 0.7);
+}
+header.site-nav .brand img,
+header.site-nav.is-solid .brand img {
+  height: 64px !important;
+  width: auto;
+  transition: none !important;
+}
+header.site-nav .nav-links,
+header.site-nav.is-solid .nav-links {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+header.site-nav:not(.is-solid) .nav-links a { color: #fff; }
+header.site-nav:not(.is-solid) .nav-links a:hover { background: oklch(1 0 0 / 0.16); }
+header.site-nav:not(.is-solid) .nav-links a.is-active { background: oklch(1 0 0 / 0.95); color: var(--navy); }
+header.site-nav:not(.is-solid) .lang-switch,
+header.site-nav:not(.is-solid) .menu-toggle { color: #fff; }
+header.site-nav:not(.is-solid) .lang-switch span.on { color: oklch(0.85 0.11 205); }
+header.site-nav.is-solid .lang-switch,
+header.site-nav.is-solid .menu-toggle { color: var(--navy); }
+header.site-nav.is-solid .lang-switch span.on { color: var(--primary); }
+header.site-nav .lang-switch,
+header.site-nav .menu-toggle {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  transition: color 0.3s ease !important;
+}
+header.site-nav:not(.is-solid) .menu-toggle { border: 1px solid oklch(1 0 0 / 0.4); }
+header.site-nav.is-solid .menu-toggle { border: 1px solid oklch(0.27 0.075 245 / 0.18); }
+header.site-nav .mobile-menu {
+  pointer-events: auto;
+  width: min(1240px, calc(100% - 32px));
+  margin: 8px auto 0;
+  border-radius: 24px;
+  background: oklch(1 0 0 / 0.94);
+  max-height: calc(100dvh - 120px);
+}
+@media (max-width: 640px) {
+  header.site-nav, header.site-nav.is-solid { top: 8px; }
+  header.site-nav .nav-inner,
+  header.site-nav.is-solid .nav-inner {
+    width: calc(100% - 20px);
+    height: 72px !important;
+    padding-inline: 14px;
+    border-radius: 24px;
+  }
+  header.site-nav .brand img,
+  header.site-nav.is-solid .brand img { height: 54px !important; }
+  header.site-nav .mobile-menu { width: calc(100% - 20px); }
+  header.site-nav .menu-toggle,
+  header.site-nav.is-solid .menu-toggle { border: 0 !important; }
+}
+
+/* Reveal: shorter, GPU friendly, and never sits under the glass mid-jump */
+.reveal-ready [data-reveal] {
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal-ready [data-reveal].in { transform: none; will-change: auto; }
+
+/* ==========================================================================
+   FOLLOW US (Instagram) section
+   ========================================================================== */
+.social {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(64px, 9vw, 112px);
+  background:
+    radial-gradient(900px 500px at 85% -10%, oklch(0.62 0.12 215 / 0.55), transparent 60%),
+    radial-gradient(700px 420px at 0% 110%, oklch(0.45 0.1 235 / 0.7), transparent 60%),
+    linear-gradient(160deg, oklch(0.28 0.07 240), oklch(0.2 0.06 245));
+  color: #fff;
+}
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.social-copy h2 {
+  margin-top: 14px;
+  font-size: clamp(30px, 4.2vw, 50px);
+  line-height: 1.25;
+  color: #fff;
+}
+.social-copy h2 span {
+  display: block;
+  color: oklch(0.85 0.11 205);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+.social-copy > p {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.9;
+  opacity: 0.85;
+}
+.social-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.social-stats span {
+  display: grid;
+  gap: 2px;
+  padding: 12px 18px;
+  min-width: 108px;
+  border-radius: 16px;
+  border: 1px solid oklch(1 0 0 / 0.16);
+  background: oklch(1 0 0 / 0.06);
+  font-size: 13px;
+  opacity: 0.95;
+}
+.social-stats strong { font-size: 17px; font-weight: 700; }
+
+.ig-card {
+  display: block;
+  padding: 18px;
+  border-radius: 28px;
+  color: var(--navy);
+  background: #fff;
+  box-shadow: 0 40px 80px -40px oklch(0.1 0.05 245 / 0.8);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ig-card:hover { transform: translateY(-4px); box-shadow: 0 48px 90px -40px oklch(0.1 0.05 245 / 0.9); }
+.ig-head { display: flex; align-items: center; gap: 12px; padding: 2px 2px 16px; }
+.ig-avatar {
+  width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none;
+  padding: 2px;
+  background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34);
+}
+.ig-id { display: grid; min-width: 0; flex: 1; line-height: 1.35; }
+.ig-id strong { font-size: 16px; color: var(--navy); }
+.ig-id small { font-size: 12.5px; color: var(--muted-foreground); }
+.ig-follow {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #6228d7, #ee2a7b 60%, #f9ce34);
+}
+.ig-follow svg { width: 16px; height: 16px; }
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ig-tile {
+  aspect-ratio: 1; border-radius: 10px;
+  background: center / cover oklch(0.9 0.02 230);
+}
+.ig-tile:nth-child(1) { border-top-inline-start-radius: 16px; }
+.ig-tile:nth-child(3) { border-top-inline-end-radius: 16px; }
+.ig-tile:nth-child(4) { border-bottom-inline-start-radius: 16px; }
+.ig-tile:nth-child(6) { border-bottom-inline-end-radius: 16px; }
+.ig-foot {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 14px; padding: 12px; border-radius: 14px;
+  font-size: 14.5px; font-weight: 700; color: var(--primary); background: var(--secondary);
+}
+.ig-foot svg { width: 16px; height: 16px; }
+@media (max-width: 900px) {
+  .social-grid { grid-template-columns: 1fr; }
+  .ig-card { max-width: 480px; }
+}
+.hotel-img, .offer-top { background-position: center; background-size: cover; }
+.hotel-img[style*=kemet] { background-position: center 30%; }
