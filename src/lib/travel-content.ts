@@ -71,7 +71,18 @@ export type Review = {
   review: Bilingual;
   approved: boolean;
 };
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  {
+    id: "umayman1106",
+    name: "@umayman1106",
+    rating: 5,
+    approved: true,
+    review: {
+      ar: "ولا كلمة قالوها الزوار فيها ذرة مبالغة، بالعكس مقصرين في التعبير بالشكر والامتنان لحملة النسيم. الراحة والأمان والطمأنينة اللي عشناها ما لقيتها إلا في حملة النسيم، وسجلوا معاهم وانتوا مغمضين.",
+      en: "Not a word the travellers said was an exaggeration; if anything they undersold it. The comfort, safety and peace of mind we felt, I only found with Al Naseem. Book with them with your eyes closed.",
+    },
+  },
+];
 export const publishedReviews = (items: Review[]) => items.filter((item) => item.approved);
 export const activeTrips = (items: Trip[]) => items.filter((item) => item.active);
 export const services = [

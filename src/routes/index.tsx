@@ -28,6 +28,7 @@ import {
   type Language,
   type Destination,
 } from "@/lib/travel-content";
+import { hotels } from "@/lib/hotels";
 import { offers, offerCats, offerCatNotes } from "@/lib/offers";
 const logo = { url: "/images/alnaseem-logo.png" };
 const heroPhoto = { url: "/images/santorini-oia-panorama.jpg" };
@@ -64,6 +65,7 @@ const navItems = [
   ["about", "من نحن", "About"],
   ["destinations", "الوجهات", "Destinations"],
   ["trips", "الرحلات والباقات", "Trips"],
+  ["hotels", "فنادقنا", "Hotels"],
   ["services", "الخدمات", "Services"],
   ["contact", "تواصل معنا", "Contact"],
 ];
@@ -509,6 +511,35 @@ function Index() {
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="hotels section tinted" id="hotels">
+          <div className="container">
+            <div className="section-head center" data-reveal>
+              <div>
+                <Eyebrow>{t("فنادقنا", "Our hotels")}</Eyebrow>
+                <h2>
+                  {t("إقامة مختارة ", "Hand-picked stays ")}
+                  <span>{t("قريبة من وجهتك", "close to where you go")}</span>
+                </h2>
+              </div>
+            </div>
+            <div className="hotel-row">
+              {hotels.map((h) => (
+                <article className="hotel-card" key={h.id}>
+                  <div className="hotel-img" style={h.photo ? { backgroundImage: `url(${h.photo})` } : undefined}>
+                    <span className="hotel-city">{text(h.city, lang)}</span>
+                    {h.vip && <span className="offer-badge">VIP</span>}
+                  </div>
+                  <div className="hotel-info">
+                    <h3>{text(h.name, lang)}</h3>
+                    {h.stars && <span className="stars" dir="ltr">{"★".repeat(h.stars)}</span>}
+                    <p>{text(h.note, lang)}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
