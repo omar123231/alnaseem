@@ -3,9 +3,9 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: "Readex Pro", system-ui, sans-serif;
-  --font-arabic: "Readex Pro", system-ui, sans-serif;
-  --font-display: "Readex Pro", system-ui, sans-serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+  --font-display: "Cairo", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -45,7 +45,7 @@
   --cyan: oklch(0.72 0.12 212);
   --orbit-line: oklch(0.73 0.065 218);
   --ink-gradient: linear-gradient(135deg, var(--cyan), var(--foreground));
-  --font-display: "Readex Pro", system-ui, sans-serif;
+  --font-display: "Cairo", system-ui, sans-serif;
 }
 * {
   border-color: var(--border);
@@ -1831,3 +1831,12 @@ h2 {
 @media (max-width: 640px) {
   .hero .hero-content { gap: 20px; padding: 130px 4px calc(44px + env(safe-area-inset-bottom)); }
 }
+
+/* Fully glass header once scrolled: no solid inner pills */
+.site-nav.is-solid .nav-links { background: transparent; border-color: transparent; box-shadow: none; }
+.site-nav.is-solid .nav-links a { color: var(--navy); }
+.site-nav.is-solid .nav-links a:hover { background: oklch(1 0 0 / 0.5); }
+.site-nav.is-solid .nav-links a.is-active { background: oklch(1 0 0 / 0.72); color: var(--navy); box-shadow: 0 6px 18px -10px oklch(0.2 0.05 245 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.8); }
+.site-nav.is-solid .nav-inner { background: oklch(1 0 0 / 0.42); }
+@media (max-width: 640px) { .site-nav .nav-inner, .site-nav.is-solid .nav-inner { background: oklch(1 0 0 / 0.42); } }
+h1, h2, h3, .hero h1 { font-weight: 800; }
