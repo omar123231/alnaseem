@@ -28,6 +28,7 @@ import {
   type Language,
   type Destination,
 } from "@/lib/travel-content";
+import { offers, offerCats, offerCatNotes } from "@/lib/offers";
 const logo = { url: "/images/alnaseem-logo.png" };
 const heroPhoto = { url: "/images/santorini-oia-panorama.jpg" };
 const coast = { url: "/images/alexandria-coast.jpg" };
@@ -62,7 +63,7 @@ const navItems = [
   ["home", "الرئيسية", "Home"],
   ["about", "من نحن", "About"],
   ["destinations", "الوجهات", "Destinations"],
-  ["trips", "الرحلات", "Trips"],
+  ["trips", "الرحلات والباقات", "Trips"],
   ["services", "الخدمات", "Services"],
   ["contact", "تواصل معنا", "Contact"],
 ];
@@ -80,6 +81,7 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 function Index() {
   const [lang, setLang] = useState<Language>("ar");
   const [menu, setMenu] = useState(false);
+  const [cat, setCat] = useState<"tour" | "madinah">("tour");
   const [scrolled, setScrolled] = useState(false);
   const [selected, setSelected] = useState<Destination | null>(null);
   const [tripDestination, setTripDestination] = useState<string>("egypt");
@@ -377,62 +379,66 @@ function Index() {
           </div>
         </section>
 
-        <section className="trips section" id="trips">
+        <section className="offers section" id="trips">
           <div className="container">
             <div className="section-head center" data-reveal>
               <div>
-                <Eyebrow>{t("الرحلات والباقات", "Upcoming trips & packages")}</Eyebrow>
+                <Eyebrow>{t("الرحلات والباقات", "Trips & packages")}</Eyebrow>
                 <h2>
-                  {t("اختر وجهتك، ", "Choose your destination, ")}
-                  <span>{t("ونرتب التفاصيل", "we arrange the details")}</span>
+                  {t("اختر نوع رحلتك، ", "Pick your kind of trip, ")}
+                  <span>{t("ونرتب التفاصيل", "we arrange the rest")}</span>
                 </h2>
               </div>
             </div>
-            <div className="trip-tabs" data-reveal role="tablist" aria-label={t("الوجهات", "Destinations")}>
-              {destinationContent.map((d) => (
-                <button
-                  key={d.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={d.id === tripDestination}
-                  aria-controls="trip-panel"
-                  onClick={() => setTripDestination(d.id)}
-                >
-                  {text(d.name, lang)}
+            <div className="cat-switch" role="tablist" data-reveal>
+              {(["tour", "madinah"] as const).map((k) => (
+                <button key={k} type="button" role="tab" aria-selected={cat === k} onClick={() => setCat(k)}>
+                  {text(offerCats[k], lang)}
                 </button>
               ))}
             </div>
-            <div className="trip-panel" id="trip-panel" role="tabpanel" key={featured.id}>
-              <img src={photos[featured.id]} alt={text(featured.cities, lang)} loading="lazy" />
-              <div className="trip-info">
-                <small>{text(featured.cities, lang)}</small>
-                <h3>{text(featured.name, lang)}</h3>
-                <p>{text(featured.description, lang)}</p>
-                <dl>
-                  <div>
-                    <dt>{t("المواعيد", "Dates")}</dt>
-                    <dd>{t("عند الاستفسار", "On enquiry")}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("السعر", "Price")}</dt>
-                    <dd>{t("يُحدد عند التأكيد", "Confirmed on booking")}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("النوع", "Type")}</dt>
-                    <dd>{t("رحلة جماعية", "Group trip")}</dd>
-                  </div>
-                </dl>
-                <div className="trip-actions">
-                  <WhatsApp destination={text(featured.name, lang)}>
-                    {t("استفسر عن الرحلة", "Enquire about this trip")}
-                  </WhatsApp>
-                  <button type="button" className="text-link" onClick={() => setSelected(featured)}>
-                    {t("عرض التفاصيل", "View details")}
-                    <Arrow />
-                  </button>
-                </div>
-              </div>
+            <p className="cat-note">{text(offerCatNotes[cat], lang)}</p>
+            <div className="offer-grid" key={cat}>
+              {offers.filter((o) => o.cat === cat).map((o) => {
+                const img = o.photo === "cairo" ? cairo.url : o.photo === "coast" ? coast.url : undefined;
+                const msg = t(`مرحبًا، أود الاستفسار عن ${o.title.ar}.`, `Hello, I would like to enquire about ${o.title.en}.`);
+                return (
+                  <article className={`offer-card ${o.cat}${o.vip ? " vip" : ""}`} key={o.id}>
+                    <div className="offer-top" style={img ? { backgroundImage: `url(${img})` } : undefined}>
+                      {o.vip && <span className="offer-badge">VIP</span>}
+                      <h3>{text(o.title, lang)}</h3>
+                      <p>{text(o.sub, lang)}</p>
+                    </div>
+                    <div className="offer-body">
+                      <ul className="tiers">
+                        {o.tiers.map((x, i) => (
+                          <li key={i}>
+                            <span>{text(x.label, lang)}</span>
+                            <b dir="ltr">{x.bhd} BHD</b>
+                            <small dir="ltr">{x.sar} SAR</small>
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="perks">
+                        {o.perks.map((x, i) => (
+                          <li key={i}>{text(x, lang)}</li>
+                        ))}
+                      </ul>
+                      <a className="offer-cta" href={`${contact.whatsapp}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
+                        <WhatsAppIcon className="offer-wa" />
+                        {t("احجز عبر واتساب", "Book on WhatsApp")}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
+            <p className="offer-foot">
+              {t(
+                "الأسعار للشخص في الغرفة الرباعية، وقد تتغير حسب التاريخ والتوفر. تأكد من العرض الحالي عبر واتساب.",
+                "Prices are per person in a quad room and may change by date and availability. Confirm the current offer on WhatsApp.",
+              )}
+            </p>
           </div>
         </section>
 

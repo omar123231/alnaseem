@@ -3,9 +3,9 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: "Manrope", "IBM Plex Sans Arabic", sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Manrope", sans-serif;
-  --font-display: "Alexandria", "Manrope", sans-serif;
+  --font-sans: "Readex Pro", system-ui, sans-serif;
+  --font-arabic: "Readex Pro", system-ui, sans-serif;
+  --font-display: "Readex Pro", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -45,7 +45,7 @@
   --cyan: oklch(0.72 0.12 212);
   --orbit-line: oklch(0.73 0.065 218);
   --ink-gradient: linear-gradient(135deg, var(--cyan), var(--foreground));
-  --font-display: "Alexandria", "Manrope", sans-serif;
+  --font-display: "Readex Pro", system-ui, sans-serif;
 }
 * {
   border-color: var(--border);
@@ -1652,4 +1652,79 @@ h2 {
 
   /* Floating WhatsApp: small, clear of content */
   .wa-float { width: 52px; height: 52px; bottom: calc(16px + env(safe-area-inset-bottom)); inset-inline-end: 16px; }
+}
+
+/* ==========================================================================
+   Offers: leisure vs Madinah
+   ========================================================================== */
+.cat-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 560px; margin: 0 auto 14px;
+  padding: 6px; border-radius: 999px; background: var(--tint); border: 1px solid var(--border);
+}
+.cat-switch button {
+  height: 52px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: inherit; font-weight: 600; font-size: 15px; color: var(--navy); transition: all 0.25s ease;
+}
+.cat-switch button[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: 0 10px 24px -12px oklch(0.2 0.06 245 / 0.7); }
+.cat-switch button[aria-selected="true"]:nth-child(2) { background: oklch(0.36 0.08 165); }
+.cat-note { text-align: center; color: var(--muted-foreground, #5b6b7d); margin: 0 0 36px; font-size: 15px; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; animation: rise 0.5s ease both; }
+.offer-card { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--border); box-shadow: 0 24px 50px -34px oklch(0.2 0.06 245 / 0.5); }
+.offer-top {
+  position: relative; min-height: 190px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  color: #fff; background-size: cover; background-position: center;
+  background-image: linear-gradient(135deg, oklch(0.5 0.12 215), oklch(0.32 0.09 250));
+}
+.offer-card.madinah .offer-top { background-image: linear-gradient(135deg, oklch(0.45 0.09 165), oklch(0.24 0.06 175)); }
+.offer-top[style]::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, oklch(0.15 0.05 245 / 0.85)); }
+.offer-top > * { position: relative; }
+.offer-top h3 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.offer-top p { font-size: 14px; opacity: 0.9; }
+.offer-badge { position: absolute !important; top: 16px; inset-inline-end: 16px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, #f3d27a, #c99a2e); color: #3a2a05; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; }
+.offer-body { display: grid; gap: 16px; padding: 20px; }
+.tiers { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.tiers li { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--tint); }
+.tiers span { font-weight: 600; color: var(--navy); }
+.tiers b { font-size: 20px; font-weight: 700; color: var(--primary); }
+.tiers small { font-size: 12px; color: #6b7a8c; }
+.offer-card.madinah .tiers b { color: oklch(0.4 0.09 165); }
+.perks { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; font-size: 14px; color: #44566b; }
+.perks li::before { content: "✓"; margin-inline-end: 8px; color: var(--turquoise); font-weight: 700; }
+.offer-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 999px; background: #25a56a; color: #fff; font-weight: 600; text-decoration: none; }
+.offer-cta:hover { filter: brightness(1.06); }
+.offer-wa { width: 20px; height: 20px; }
+.offer-foot { text-align: center; margin-top: 28px; font-size: 13px; color: #6b7a8c; }
+@media (max-width: 1000px) { .offer-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Mobile: bold, eye-catching */
+@media (max-width: 640px) {
+  .offer-grid { grid-template-columns: 1fr; gap: 16px; }
+  .cat-switch { margin-bottom: 12px; }
+  .cat-switch button { height: 48px; font-size: 14px; }
+  .offer-top { min-height: 170px; }
+  .offer-top h3 { font-size: 22px; }
+
+  /* Floating glass pill navigation */
+  .site-nav { top: 10px; }
+  .nav-inner {
+    width: calc(100% - 20px); height: 62px; margin-inline: auto; padding-inline: 12px;
+    border-radius: 22px; background: oklch(0.2 0.05 245 / 0.38);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid oklch(1 0 0 / 0.22);
+  }
+  .site-nav.is-solid .nav-inner { background: oklch(1 0 0 / 0.92); border-color: var(--border); }
+  .site-nav::before { display: none; }
+  .brand img, .is-solid .brand img { height: 42px; }
+
+  /* Hero: bigger, bolder */
+  .hero h1 { font-size: 46px; line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; }
+  .hero-content > p { font-size: 17px; max-width: 30ch; }
+  .hero-ctas .editorial-action:first-child { background: var(--turquoise); color: #06323a; font-weight: 700; }
+
+  /* Pulsing WhatsApp */
+  .wa-float { background: #25d366; box-shadow: 0 0 0 0 oklch(0.75 0.19 150 / 0.6); animation: wa-pulse 2.4s infinite; }
+}
+@keyframes wa-pulse {
+  70% { box-shadow: 0 0 0 16px oklch(0.75 0.19 150 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.75 0.19 150 / 0); }
 }
