@@ -10,6 +10,17 @@ export type Offer = {
   tiers: Tier[];
   perks: Bilingual[];
   vip?: boolean;
+  details?: OfferDetails;
+};
+// Only facts published on the agency's Instagram posts. Dates are ISO (YYYY-MM-DD);
+// past dates are hidden automatically on the site.
+export type OfferDetails = {
+  dates?: string[];
+  leader?: Bilingual;
+  hotel?: Bilingual;
+  flight?: Bilingual;
+  included?: Bilingual[];
+  notes?: Bilingual[];
 };
 
 const d = (n: number): Bilingual => ({ ar: `${n} أيام`, en: `${n} days` });
@@ -36,6 +47,19 @@ export const offers: Offer[] = [
     photo: "/images/trabzon.jpg",
     title: { ar: "طرابزون", en: "Trabzon" },
     sub: { ar: "رحلات جماعية على طيران الخليج، أمتعة 46 كجم", en: "Group trips on Gulf Air, 46 kg baggage" },
+    details: {
+      dates: ["2026-12-04", "2026-12-18"],
+      leader: { ar: "الكابتن صادق العالي", en: "Captain Sadiq Al-Ali" },
+      hotel: { ar: "فندق وسط المدينة", en: "Central city hotel" },
+      flight: { ar: "طيران الخليج، أمتعة 46 كجم", en: "Gulf Air, 46 kg baggage" },
+      included: [
+        { ar: "تذاكر الطيران", en: "Flight tickets" },
+        { ar: "الفندق", en: "Hotel" },
+        { ar: "الإفطار", en: "Breakfast" },
+        { ar: "الجولات", en: "Tours" },
+        { ar: "قائد رحلة بحريني", en: "Bahraini trip leader" },
+      ],
+    },
     tiers: [{ label: d(8), bhd: 259, sar: 2590 }],
     perks: [
       { ar: "طيران وفندق وسط المدينة", en: "Flights and a central hotel" },
@@ -64,6 +88,19 @@ export const offers: Offer[] = [
     title: { ar: "القاهرة والإسكندرية", en: "Cairo & Alexandria" },
     sub: { ar: "طيران من البحرين، فندق وسط البلد", en: "Flying from Bahrain, downtown hotel" },
     photo: "/images/cairo-historic-skyline.jpg",
+    details: {
+      dates: ["2026-12-12", "2026-12-15"],
+      leader: { ar: "الكابتن علي مهدي", en: "Captain Ali Mahdi" },
+      hotel: { ar: "فندق كيميت تحرير 4 نجوم، وسط البلد", en: "Kemet Hotel Tahrir, 4 stars, downtown" },
+      flight: { ar: "طيران من البحرين", en: "Flights from Bahrain" },
+      included: [
+        { ar: "تذاكر الطيران", en: "Flight tickets" },
+        { ar: "الفنادق", en: "Hotels" },
+        { ar: "الجولات", en: "Tours" },
+        { ar: "الإفطار", en: "Breakfast" },
+      ],
+      notes: [{ ar: "عرض إجازة العيد الوطني", en: "National Day holiday offer" }],
+    },
     tiers: [
       { label: d(5), bhd: 310, sar: 3100 },
       { label: d(8), bhd: 339, sar: 3390 },
@@ -79,6 +116,13 @@ export const offers: Offer[] = [
     photo: "/images/hotel-grand-plaza.jpg",
     title: { ar: "جراند بلازا بدر المقام", en: "Grand Plaza Badr Al-Maqam" },
     sub: { ar: "دقيقة واحدة عن الحرم", en: "One minute from the Haram" },
+    details: {
+      dates: ["2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"],
+      hotel: { ar: "جراند بلازا بدر المقام، دقيقة واحدة عن الحرم", en: "Grand Plaza Badr Al-Maqam, one minute from the Haram" },
+      flight: { ar: "طيران من الدمام ومتوفر من البحرين", en: "Flights from Dammam, also available from Bahrain" },
+      included: [{ ar: "زيارة مسجد قباء", en: "Visit to Quba Mosque" }],
+      notes: [{ ar: "الأسعار المعروضة للغرفة الرباعية", en: "Prices shown are for a quad room" }],
+    },
     tiers: [
       { label: d(4), bhd: 179, sar: 1790 },
       { label: d(6), bhd: 195, sar: 1950 },

@@ -29,7 +29,7 @@ import {
   type Destination,
 } from "@/lib/travel-content";
 import { hotels } from "@/lib/hotels";
-import { offers, offerCats, offerCatNotes } from "@/lib/offers";
+import { offers, offerCats, offerCatNotes, type Offer } from "@/lib/offers";
 const logo = { url: "/images/alnaseem-logo.png" };
 const heroPhoto = { url: "/images/santorini-oia-panorama.jpg" };
 const coast = { url: "/images/alexandria-coast.jpg" };
@@ -94,6 +94,7 @@ function Index() {
   const [cat, setCat] = useState<"tour" | "madinah">("tour");
   const [scrolled, setScrolled] = useState(false);
   const [selected, setSelected] = useState<Destination | null>(null);
+  const [openOffer, setOpenOffer] = useState<Offer | null>(null);
   const [tripDestination, setTripDestination] = useState<string>("egypt");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [active, setActive] = useState("home");
@@ -427,7 +428,20 @@ function Index() {
                 const img = o.photo;
                 const msg = t(`مرحبًا، أود الاستفسار عن ${o.title.ar}.`, `Hello, I would like to enquire about ${o.title.en}.`);
                 return (
-                  <article className={`offer-card ${o.cat}${o.vip ? " vip" : ""}`} key={o.id}>
+                  <article
+                    className={`offer-card ${o.cat}${o.vip ? " vip" : ""}`}
+                    key={o.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t(`تفاصيل رحلة ${o.title.ar}`, `${o.title.en} trip details`)}
+                    onClick={() => setOpenOffer(o)}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                        e.preventDefault();
+                        setOpenOffer(o);
+                      }
+                    }}
+                  >
                     <div className="offer-top" style={img ? { backgroundImage: `url(${img})` } : undefined}>
                       {o.vip && <span className="offer-badge">VIP</span>}
                       <h3>{text(o.title, lang)}</h3>
@@ -448,7 +462,17 @@ function Index() {
                           <li key={i}>{text(x, lang)}</li>
                         ))}
                       </ul>
-                      <a className="offer-cta" href={`${contact.whatsapp}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
+                      <span className="offer-more">
+                        {t("تفاصيل الرحلة", "Trip details")}
+                        <Arrow />
+                      </span>
+                      <a
+                        className="offer-cta"
+                        href={`${contact.whatsapp}?text=${encodeURIComponent(msg)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <WhatsAppIcon className="offer-wa" />
                         {t("احجز عبر واتساب", "Book on WhatsApp")}
                       </a>
@@ -831,6 +855,88 @@ function Index() {
           )}
         </DialogContent>
       </Dialog>
+      <Dialog open={openOffer !== null} onOpenChange={(open) => !open && setOpenOffer(null)}>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto max-w-lg" dir={ar ? "rtl" : "ltr"}>
+          {openOffer && (() => {
+            const o = openOffer;
+            const d = o.details;
+            const today = new Date().toISOString().slice(0, 10);
+            const fmt = new Intl.DateTimeFormat(ar ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+            const upcoming = (d?.dates ?? []).filter((x) => x >= today);
+            const rows: [string, string][] = [];
+            if (d?.hotel) rows.push([t("الإقامة", "Stay"), text(d.hotel, lang)]);
+            if (d?.flight) rows.push([t("الطيران", "Flights"), text(d.flight, lang)]);
+            if (d?.leader) rows.push([t("قائد الرحلة", "Trip leader"), text(d.leader, lang)]);
+            const msg = t(`مرحبًا، أود الاستفسار عن ${o.title.ar}.`, `Hello, I would like to enquire about ${o.title.en}.`);
+            return (
+              <>
+                <DialogTitle className="pe-8 text-2xl">
+                  {text(o.title, lang)}
+                  {o.vip && <span className="offer-badge-inline">VIP</span>}
+                </DialogTitle>
+                <DialogDescription>{text(o.sub, lang)}</DialogDescription>
+                {o.photo && <img className="dialog-photo" src={o.photo} alt={text(o.title, lang)} />}
+                <ul className="od-tiers">
+                  {o.tiers.map((x, i) => (
+                    <li key={i}>
+                      <span>{text(x.label, lang)}</span>
+                      <b dir="ltr">{x.bhd} BHD</b>
+                      <small dir="ltr">{x.sar} SAR</small>
+                    </li>
+                  ))}
+                </ul>
+                {upcoming.length > 0 && (
+                  <div className="od-block">
+                    <small>{t("مواعيد الرحلات", "Trip dates")}</small>
+                    <div className="od-dates">
+                      {upcoming.map((x) => (
+                        <span key={x}>{fmt.format(new Date(`${x}T00:00:00`))}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {rows.map(([label, value]) => (
+                  <div className="od-block" key={label}>
+                    <small>{label}</small>
+                    <p>{value}</p>
+                  </div>
+                ))}
+                {d?.included && d.included.length > 0 && (
+                  <div className="od-block">
+                    <small>{t("تشمل الرحلة", "Included")}</small>
+                    <ul className="od-list">
+                      {d.included.map((x, i) => (
+                        <li key={i}>{text(x, lang)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!d && (
+                  <ul className="od-list">
+                    {o.perks.map((x, i) => (
+                      <li key={i}>{text(x, lang)}</li>
+                    ))}
+                  </ul>
+                )}
+                {d?.notes?.map((x, i) => (
+                  <p className="od-note" key={i}>{text(x, lang)}</p>
+                ))}
+                <p className="od-note">
+                  {t(
+                    "الأسعار للشخص في الغرفة الرباعية، وقد تتغير حسب التاريخ والتوفر. تأكد من التفاصيل عبر واتساب قبل الحجز.",
+                    "Prices are per person in a quad room and may change by date and availability. Confirm details on WhatsApp before booking.",
+                  )}
+                </p>
+                <a className="offer-cta" href={`${contact.whatsapp}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="offer-wa" />
+                  {t("احجز عبر واتساب", "Book on WhatsApp")}
+                </a>
+              </>
+            );
+          })()}
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 }

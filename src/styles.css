@@ -2125,3 +2125,24 @@ header.site-nav .mobile-menu {
 }
 .hotel-img, .offer-top { background-position: center; background-size: cover; }
 .hotel-img[style*=kemet] { background-position: center 30%; }
+
+/* Offer cards: clickable + details dialog */
+.offer-card { cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.offer-card:hover { transform: translateY(-4px); box-shadow: 0 30px 56px -34px oklch(0.2 0.06 245 / 0.6); }
+.offer-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.offer-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--primary); }
+.offer-more svg { width: 16px; height: 16px; }
+.offer-badge-inline { display: inline-block; margin-inline-start: 10px; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg, #f3d27a, #c99a2e); color: #3a2a05; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; vertical-align: middle; }
+.od-tiers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.od-tiers li { flex: 1 1 96px; display: grid; gap: 2px; text-align: center; padding: 12px 10px; border-radius: 16px; background: var(--secondary); }
+.od-tiers span { font-size: 13px; color: var(--muted-foreground); }
+.od-tiers b { font-size: 20px; color: var(--primary); }
+.od-tiers small { font-size: 12px; color: var(--muted-foreground); }
+.od-block { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+.od-block small { font-size: 12.5px; font-weight: 700; color: var(--muted-foreground); }
+.od-block p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--navy); }
+.od-dates { display: flex; flex-wrap: wrap; gap: 8px; }
+.od-dates span { padding: 7px 14px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 600; }
+.od-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.od-list li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); font-size: 13.5px; color: var(--navy); }
+.od-note { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted-foreground); }
